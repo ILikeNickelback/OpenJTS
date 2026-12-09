@@ -10,7 +10,7 @@
 |---|---|---|---|
 | Instrument case | 1 | 175 | [Link](https://fr.rs-online.com/web/p/boitiers-d-instrumentation/7694914) |
 | 15v linear power supply | 1 | 89 | [Link](https://fr.rs-online.com/web/p/alimentations-lineaires/1063850?gb=a) |
-| 15v switching power supply | 1 | 50 | [Link](https://fr.rs-online.com/web/p/alimentations-a-decoupage/6641474) |
+| 24v switching power supply | 1 | 50 | [Link](https://fr.rs-online.com/web/p/alimentations-a-decoupage/6641474) |
 | 48v switching power supply | 1 | 44 | [Link](https://fr.rs-online.com/web/p/alimentations-a-decoupage/6447051) |
 | MCC USB-1808X | 1 | 1040 | [Link](https://digilent.com/shop/mcc-usb-1808x-high-speed-high-precision-simultaneous-usb-daq-device/) |
 | esp32 dev board | 1 | 15 | [Link](https://fr.rs-online.com/web/p/outils-de-developpement-pour-microcontroleurs/2863991) |
@@ -29,17 +29,6 @@
 | Crimp terminal | 1 | 17 | [Link](https://fr.rs-online.com/web/p/contacts-a-sertir/0467598) |
 | Different power cables | 1 | 18 | [Link](https://fr.rs-online.com/web/p/fils-de-cablage/3836054) |
 | esp32 support board | 1 | 10 | [Link](https://fr.rs-online.com/web/p/outils-de-developpement-pour-microcontroleurs/2863992) |
-
-## Structure
-
-| Component | Quantity | Price per unit | Reference |
-|---|---|---|---|
-| 25 mm Square Construction Rails | 4 | 17 | [Link](https://www.thorlabs.com/25-mm-optical-construction-rails?pn=XE25L225%2FM&tabName=Overview) |
-| Construction Cubes for 25 mm Rails | 2 | 5 | [Link](https://www.thorlabs.com/25-mm-optical-construction-rails?pn=XE25L225%2FM&tabName=Overview) |
-| Elbow Plates for 25 mm Rails | 2 | 14 | [Link](https://www.thorlabs.com/25-mm-optical-construction-rails?pn=XE25L225%2FM&tabName=Overview) |
-| Drop-In T-Nuts for XE Series Rails | 1 | 33 | [Link](https://www.thorlabs.com/t-nuts-and-screws-for-25-mm-50-mm-75-mm-rails?tabName=Overview) |
-| Low-Profile Channel Screws | 1 | 18 | [Link](https://www.thorlabs.com/t-nuts-and-screws-for-25-mm-50-mm-75-mm-rails?tabName=Overview) |
-| M3 spacer | 1 | 15 | [Link](https://fr.rs-online.com/web/p/entretoises-filetees/0606686) |
 
 ## PCBs
 
@@ -69,6 +58,9 @@ You can order the following CNC components at a CNC manufacturer such as [Link](
 | Front panel | 2 | 18 | ![My image](../../assets/img/JTS-Front_panel.png)  |
 | Sample holder top | 1 | 28 | ![My image](../../assets/img/JTS-Sample_holder_top.png)  |
 | Sample holder bottom | 1 | 18 | ![My image](../../assets/img/JTS-Sample_holder_bottom.png)  |
+| Structure base | 1 | - |  |
+| Structure horizontal part | 1 | - |  |
+| Structure vertical part | 1 | - | |
 
 ## Optics
 
@@ -81,7 +73,7 @@ You can order the following CNC components at a CNC manufacturer such as [Link](
 | Diffuseur 25mm | 2 | | |
 | Photodiode | 2 | | [Link](https://www.hamamatsu.com/eu/en/product/optical-sensors/photodiodes/si-photodiodes/S3204-08.html) |
 | Actinic LED red | 8 | 3 | [Link](https://www.mouser.fr/fr/ProductDetail/Cree-LED/XEGARD-H0-0000-000-000000S5001) |
-| Detection LED | 2 | | |
+| Detection LED | 2 | | [link]()|
 | window | 1 | | |
 
 
