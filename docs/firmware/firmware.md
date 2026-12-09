@@ -114,6 +114,3 @@ Both trigger routines live in [`lib/hardware/hardware.cpp`](../../firmware/lib/h
 
 - **`detection_trigger()`** — pulses `TriggPin` high for 2 µs, then holds `detectorDacPin` high for 18 µs (lighting the detector LED), then pulses `TriggPin` high for 2 µs again before clearing the detector LED. The two `TriggPin` edges bracket the detection window for an external DAQ.
 - **`laser_trigger()`** — pulses `laserChannel_open` high for 10 µs, waits 160 µs, then pulses `laserChannel_start` high for 10 µs.
-
----
-

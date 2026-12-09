@@ -19,6 +19,13 @@ extensions = [
 
 autosummary_generate = True
 
+# Generate anchors for headings up to level 3 so Markdown links such as
+# "LED-control.md#12-intensity" resolve to the matching section.
+myst_heading_anchors = 3
+
+# Placeholder page with no content yet; re-include it once it is written.
+exclude_patterns = ["assets/datasheets.md"]
+
 # Without this, automodule only lists each function/class as a one-line
 # summary; this makes every module page render the full docstring body.
 autodoc_default_options = {

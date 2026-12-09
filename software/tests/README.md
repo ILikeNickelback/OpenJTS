@@ -51,5 +51,5 @@ an active display session becomes available.
 ## Markers
 
 `unit`, `integration`, and `system` are registered in `pyproject.toml` so
-`pytest -m <marker>` works without warnings. CI runs `pixi run test`, which
+`pytest -m <marker>` works without warnings. `pixi run test`
 covers `unit` and `integration` (there are no `system` tests to collect yet).

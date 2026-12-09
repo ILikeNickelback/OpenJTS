@@ -4,13 +4,18 @@ Open-source JTS (Joliot-type Spectrophotometer).
 Designed for measuring light-induced signals in photosynthesis research using fluorescence and spectroscopy protocols.
 Two acquisition modes are supported: sequence mode and frequency mode.
 
-Full documentation can be found here : [Link](https://openjts.readthedocs.io/en/latest/index.html#)
+Full documentation: [openjts.readthedocs.io](https://openjts.readthedocs.io/en/latest/)
 ---
 
 ## Overview
 
-This OpenJTS project includes the necessary software to control the JTS, the PCB design and BOMs, the stp files and the docs.
-Certain manuals might be found on other adresses for easier reading.
+This repository contains:
+
+- **Software** (`software/`): the Python control application for the JTS.
+- **Firmware** (`firmware/`): the ESP32 firmware (PlatformIO project).
+- **Documentation** (`docs/`): build manual, BOM, and technical notes, published on [Read the Docs](https://openjts.readthedocs.io/en/latest/).
+
+The CAD files (PCB designs and STEP files) are hosted separately and can be downloaded here: [CAD files](https://sdrive.cnrs.fr/s/qgMDM9GpJjgxddC).
 
 ## Requirements
 
@@ -64,7 +69,7 @@ The application opens maximised at 1920×1200. Per-monitor DPI scaling is applie
 ```
 OpenJTS/
 ├── software/
-│   └── src/
+│   ├── src/
 │       ├── main.py                   # Entry point
 │       ├── config/
 │       │   ├── config.json           # ADC, ESP32, LED, and app settings
@@ -96,8 +101,11 @@ OpenJTS/
 │       │   ├── panels/               # Control panels (settings, library, metadata…)
 │       │   └── plots/                # Lineplot and sequence preview plot
 │       └── utils/
+│   └── tests/                        # Pytest suite (run with `pixi run test`)
+├── firmware/                         # ESP32 firmware (PlatformIO)
+├── docs/                             # Sphinx documentation (Read the Docs)
 ├── pixi.toml                         # Dependency manifest
-└── pyproject.toml                    # Ruff lint config
+└── pyproject.toml                    # Ruff and pytest config
 ```
 
 ---

@@ -2,7 +2,7 @@
 
 Welcome to the documentation for OpenJTS, an open hardware version of the Joliot Type Spectrophotometer (JTS). Here you'll find everything needed to build, run and contribute to the project: technical notes, construction instructions and manuals covering the hardware, software and firmware.
 
-![My image](assets/img/JTS150_002.png)
+![The OpenJTS spectrophotometer](assets/img/JTS150_002.png)
 
 ## Purpose
 

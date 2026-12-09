@@ -10,7 +10,6 @@ This section has the references to all the functions of the OpenJTS software, a 
 architecture
 usage
 sequence-language
-continuous-integration
 api
 
 ```
