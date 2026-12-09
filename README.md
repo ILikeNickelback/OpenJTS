@@ -3,6 +3,8 @@
 Open-source JTS (Joliot-type Spectrophotometer).
 Designed for measuring light-induced signals in photosynthesis research using fluorescence and spectroscopy protocols.
 Two acquisition modes are supported: sequence mode and frequency mode.
+
+Full documentation can be found here : [Link](https://openjts.readthedocs.io/en/latest/index.html#)
 ---
 
 ## Overview
