@@ -2,7 +2,7 @@
     "General": {
         "app_name": "OpenJTS",
         "default_folder": "experiments",
-        "hardware": "ADC",
+        "hardware": "ESP32",
         "fontsize": 15
     },
     "Debug": {

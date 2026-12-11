@@ -56,9 +56,9 @@ You can order the following CNC components at a CNC manufacturer such as [Link](
 | Front panel | 2 | 18 | ![My image](../../assets/img/JTS-Front_panel.png)  |
 | Sample holder top | 1 | 28 | ![My image](../../assets/img/JTS-Sample_holder_top.png)  |
 | Sample holder bottom | 1 | 18 | ![My image](../../assets/img/JTS-Sample_holder_bottom.png)  |
-| Structure base | 1 | - | ![My image](../../assets/img/Structure%20base.png) |
-| Structure horizontal part | 1 | - | ![My image](../../assets/img/Structure%20base%20horizontale.png) |
-| Structure vertical part | 1 | - | ![My image](../../assets/img/Support%20de%20base.png) |
+| Structure base | 1 | - | ![My image](../../assets/img/Structure_base.png) |
+| Structure horizontal part | 1 | - | ![My image](../../assets/img/Structure_base_horizontale.png) |
+| Structure vertical part | 1 | - | ![My image](../../assets/img/Support_base_vertical.png) |
 
 ## Optics
 
