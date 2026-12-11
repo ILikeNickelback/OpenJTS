@@ -56,9 +56,9 @@ You can order the following CNC components at a CNC manufacturer such as [Link](
 | Front panel | 2 | 18 | ![My image](../../assets/img/JTS-Front_panel.png)  |
 | Sample holder top | 1 | 28 | ![My image](../../assets/img/JTS-Sample_holder_top.png)  |
 | Sample holder bottom | 1 | 18 | ![My image](../../assets/img/JTS-Sample_holder_bottom.png)  |
-| Structure base | 1 | - |  |
-| Structure horizontal part | 1 | - |  |
-| Structure vertical part | 1 | - | |
+| Structure base | 1 | - | ![My image](../../assets/img/Structure%20base.png) |
+| Structure horizontal part | 1 | - | ![My image](../../assets/img/Structure%20base%20horizontale.png) |
+| Structure vertical part | 1 | - | ![My image](../../assets/img/Support%20de%20base.png) |
 
 ## Optics
 
@@ -71,7 +71,7 @@ You can order the following CNC components at a CNC manufacturer such as [Link](
 | Diffuseur 25mm | 2 | | |
 | Photodiode | 2 | | [Link](https://www.hamamatsu.com/eu/en/product/optical-sensors/photodiodes/si-photodiodes/S3204-08.html) |
 | Actinic LED red | 8 | 3 | [Link](https://www.mouser.fr/fr/ProductDetail/Cree-LED/XEGARD-H0-0000-000-000000S5001) |
-| Detection LED | 2 | | [link]()|
+| Detection LED | 2 | | [link](https://www.seoulsemicon.com/en/product/detail/SAWS226AA-S00C1ZP000?productid=62&id=369)|
 | window | 1 | | |
 
 

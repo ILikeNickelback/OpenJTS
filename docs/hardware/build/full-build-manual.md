@@ -9,26 +9,15 @@ Before you start:
 - Work on the electronics (preamp PCBs, LED controller, front panel PCB) on an ESD-safe surface. The AD797 and JFET op-amps used in the preamps are sensitive to static discharge.
 - The instrument is connected to mains power and uses a 48 V rail to reverse-bias the photodiodes and drive the detection LEDs. Unplug the instrument from the mains before touching exposed connections.
 
-*Add photo here*
-
 ---
 
 ## Building the structure
 
-There are two options for the mechanical structure.
+The structure is CNC-machined. It carries the two preamp cases and the LED housings.
 
-### Option 1: optical construction rails
+1. Send the STL files of the parts listed under [CNC parts](bom.md#cnc-parts) in the BOM to a CNC manufacturer, such as [JLCCNC](https://jlccnc.com/).
+2. Assemble the structure base, horizontal part, and vertical part once the parts arrive.
 
-The structure is built from 25 mm square optical construction rails (Thorlabs XE25 series), joined with construction cubes and elbow plates, and finished with drop-in T-nuts and low-profile channel screws. This rail frame carries the two preamp cases and the LED housings.
-
-1. Cut or order the rails to the lengths required for your layout.
-2. Assemble the frame using the construction cubes (corners) and elbow plates (right-angle joints).
-
-### Option 2: CNC-machined structure
-
-**TODO:** add instructions.
-
-*Add photo here*
 
 ---
 
@@ -88,29 +77,55 @@ The **ADC** is the MCC USB-1808X DAQ board, which generates the actinic/detectio
 2. Mount the MCC USB-1808X in the instrument case, or externally in its enclosure.
 3. Connect the USB ports of the ESP32 and the ADC to the host PC, or to an internal hub if the instrument exposes a single external USB port.
 
-*Add photo here*
 
 ---
 
 ## Building the switches and BNC connections
 
-1. Wire the ADC analog inputs according to the following table:
+1. Wire the ADC analog inputs according to the following table. Channels A0–A3 form the measurement chain and A4–A7 the reference chain: each input in a chain is daisy-chained to the next one, and the last input of each chain receives the photodiode signal.
 
-   **TODO:** add table.
+   | ADC pin | Connect to |
+   |---|---|
+   | A0+ | A1+ |
+   | A0− | A1− |
+   | A1+ | A2+ |
+   | A1− | A2− |
+   | A2+ | A3+ |
+   | A2− | A3− |
+   | A3+ | Measurement photodiode output |
+   | A3− | Fluo/Spectro switch, middle terminal |
+   | A4+ | A5+ |
+   | A4− | A5− |
+   | A5+ | A6+ |
+   | A5− | A6− |
+   | A6+ | A7+ |
+   | A6− | A7− |
+   | A7+ | Reference photodiode output |
+   | A7− | Fluo/Spectro switch, top terminal |
 
-2. Build the ESP32/ADC switch and connect it according to the following diagram:
+2. Wire the ADC outputs, grounds, and trigger and clock inputs according to the following table:
 
-   **TODO:** add diagram.
+   | ADC pin | Connect to |
+   |---|---|
+   | Analog out 0 | LED controller, ADC actinic input |
+   | Analog out 1 | LED controller, ADC detection input |
+   | Digital out 0 | ADC trigger input (Trig in) |
+   | Analog ground | GND and Fluo/Spectro switch, bottom terminal |
+   | Digital ground | GND |
+   | Clock in | ESP32 trigger output |
 
-3. Build the Fluo/Spectro switch and connect it according to the following diagram:
+3. Build the ESP32/ADC switch and connect it according to the following table:
 
-   **TODO:** add diagram.
+   | Switch terminal | Connect to |
+   |---|---|
+   | Middle left | ESP32 detection output |
+   | Top left | LED controller, ESP32 detection input |
+   | Middle right | ADC detection output |
+   | Bottom right | LED controller, ADC detection input |
 
-4. Build the BNC inputs and connect them through the front panel: **TODO:** list the BNC inputs.
+4. Build the BNC inputs and connect them through the front panel.
 5. Connect the trigger and the clock, using a 1 nF capacitor to filter the pulses.
 6. Connect the laser A and laser B BNC connectors.
-
-*Add photo here*
 
 ---
 
@@ -126,7 +141,6 @@ Power distribution inside the instrument case uses Molex KK 396 8-way connectors
 3. Connect the cables to the different PCBs.
 4. Close the front panel.
 
-*Add photo here*
 
 ---
 
@@ -143,9 +157,7 @@ The instrument uses two independent light paths: the **detection** LEDs (short, 
 4. Glue the diffuser to the module.
 5. Solder the cable ends to a Sub-D9 connector, checking that each wire goes to the correct pin.
 6. Assemble the 3 parts and screw them together.
-7. Insert the long M6 screw in the appropriate hole, screw it to the Thorlabs T-nut, and place the case on the structure.
-
-*Add photo here*
+7. Insert the long M6 screw in the appropriate hole and screw the case onto the structure.
 
 ---
 
@@ -160,26 +172,23 @@ Each detection channel (measurement and reference) has its own photodiode case, 
 2. Solder the BNC and the right-angle Sub-D9 connector to the preamp PCB.
 3. Solder the photodiode, keeping the wires as short as possible to minimise parasitic capacitance.
 4. Assemble the case.
-5. Insert the long M6 screw in the appropriate hole, screw it to the Thorlabs T-nut, and place the case on the structure.
-
-*Add photo here*
+5. Insert the long M6 screw in the appropriate hole and screw the case onto the structure.
 
 ---
 
 ## Connecting everything
 
-**TODO:** check this table against the final wiring.
-
 | From | To | Notes |
 |---|---|---|
-| Preamp PCB output (×2) | ADC analog input (BNC) | Measurement and reference channels |
+| Measurement preamp output | ADC A3+ | End of the A0–A3 measurement chain, see [Building the switches and BNC connections](#building-the-switches-and-bnc-connections) |
+| Reference preamp output | ADC A7+ | End of the A4–A7 reference chain |
 | ADC AO0 | LED controller (VCCS) input | Actinic level, see [Waveform generation §1.4](../technical-notes/waveform-generation.md#14-channel-0--actinic-light) |
 | LED controller output | Actinic LED PCB | See [VCCS design](../technical-notes/VCCS-design.md) |
-| ADC AO1 | Detection LED driver | Detection flash amplitude, see [Waveform generation §1.5](../technical-notes/waveform-generation.md#15-channel-1--detection-flash) |
-| ADC digital port | Acquisition trigger | See [Waveform generation §1.6](../technical-notes/waveform-generation.md#16-channel-2--the-trigger) |
+| ADC AO1 | ESP32/ADC switch, middle right → LED controller, ADC detection input | Detection flash amplitude, see [Waveform generation §1.5](../technical-notes/waveform-generation.md#15-channel-1--detection-flash) |
+| ADC digital out 0 | ADC Trig in | Acquisition trigger, see [Waveform generation §1.6](../technical-notes/waveform-generation.md#16-channel-2--the-trigger) |
 | ESP32 `actinicDacPin` (GPIO26) | Actinic driver (standalone/manual mode) | See [Firmware](../../firmware/firmware.md#hardware-pins) |
-| ESP32 `detectorDacPin` (GPIO25) | Detection LED driver (standalone/manual mode) | Digital on/off only |
-| ESP32 `TriggPin` (GPIO12) | External DAQ trigger (optional) | |
+| ESP32 `detectorDacPin` (GPIO25) | ESP32/ADC switch, middle left → LED controller, ESP32 detection input | Digital on/off only (standalone/manual mode) |
+| ESP32 `TriggPin` (GPIO12) | ADC Clock in | |
 | ESP32 `laserChannel_open` / `laserChannel_start` (GPIO18/19) | External laser controller (optional) | Only available on the ESP32 path |
 
 1. Check the rail voltages at each board's power input before connecting any signal cable.
@@ -188,5 +197,3 @@ Each detection channel (measurement and reference) has its own photodiode case, 
 4. Calibrate the actinic intensity.
 5. Calibrate the trigger timing.
 6. Check the shape of the response on an oscilloscope.
-
-*Add photo here*
