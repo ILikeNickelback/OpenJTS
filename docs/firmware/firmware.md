@@ -6,6 +6,41 @@ The OpenJTS firmware runs on an **ESP32** (`esp32dev` board) and is built with *
 
 ---
 
+## Flashing the Firmware
+
+### 1. Install PlatformIO
+
+Use either of these:
+
+- **VS Code extension** (recommended): install the **PlatformIO IDE** extension from the VS Code Extensions view, then restart VS Code. The `pio` command is then available in the **PlatformIO Core CLI** terminal (PlatformIO icon in the sidebar → *Quick Access* → *Miscellaneous* → *PlatformIO Core CLI*).
+- **Command line only**: `pip install platformio`, then check it works with `pio --version`.
+
+### 2. Connect the board
+
+- **Board:** `esp32dev`, a generic ESP32 DevKit (ESP32-WROOM-32). This is already set in [`platformio.ini`](../../firmware/platformio.ini), so you don't need to pick it anywhere.
+- **Port:** plug the ESP32 in over USB and open **Device Manager → Ports (COM & LPT)**. The board shows up as something like *Silicon Labs CP210x USB to UART Bridge (COM3)* or *USB-SERIAL CH340 (COM5)*. Note the `COMx` number. If no port appears, install the CP210x or CH340 USB driver, depending on the chip on your board.
+
+Close the OpenJTS desktop app (and any serial monitor) first. Only one program can use the COM port at a time.
+
+### 3. Build and upload
+
+From the `firmware/` folder:
+
+```powershell
+cd firmware
+pio run -t upload
+```
+
+PlatformIO detects the port automatically. If you have several serial devices plugged in, or it picks the wrong one, give the port explicitly:
+
+```powershell
+pio run -t upload --upload-port COM3
+```
+
+The first run downloads the ESP32 toolchain, which takes a few minutes. If the upload stops at `Connecting........`, hold the board's **BOOT** button until the upload starts.
+
+---
+
 ## Source Layout
 
 The firmware folder contains the main.cpp file, a plateformio.ini file and a lib folder.

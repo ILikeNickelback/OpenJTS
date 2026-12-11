@@ -15,7 +15,7 @@ This repository contains:
 - **Firmware** (`firmware/`): the ESP32 firmware (PlatformIO project).
 - **Documentation** (`docs/`): build manual, BOM, and technical notes, published on [Read the Docs](https://openjts.readthedocs.io/en/latest/).
 
-The CAD files (PCB designs and STEP files) are hosted separately and can be downloaded here: [CAD files](https://sdrive.cnrs.fr/s/qgMDM9GpJjgxddC).
+The CAD files (PCB designs and STEP files) are hosted separately and can be downloaded here: [CAD files](https://sdrive.cnrs.fr/s/qgMDM9GpJjgxddC) and [Kicad files](https://sdrive.cnrs.fr/apps/files/files/642633113?dir=/OpenJTS%20-%20KiCad%20files)
 
 ## Requirements
 
@@ -101,11 +101,10 @@ OpenJTS/
 │       │   ├── panels/               # Control panels (settings, library, metadata…)
 │       │   └── plots/                # Lineplot and sequence preview plot
 │       └── utils/
-│   └── tests/                        # Pytest suite (run with `pixi run test`)
 ├── firmware/                         # ESP32 firmware (PlatformIO)
 ├── docs/                             # Sphinx documentation (Read the Docs)
 ├── pixi.toml                         # Dependency manifest
-└── pyproject.toml                    # Ruff and pytest config
+└── pyproject.toml                    # Ruff config
 ```
 
 ---

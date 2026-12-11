@@ -1,7 +1,5 @@
 """Base acquisition worker thread shared by all experiment types."""
 
-# TODO fix AUTOSAVE because it crashes sometimes
-
 from __future__ import annotations
 
 import json

@@ -38,7 +38,16 @@ class Background_light_window(WindowBase):
 
         self._light_on = False
 
+        if bus:
+            bus.subscribe("hardware_mode_changing", self._on_hardware_mode_changing)
+
         self._buildui()
+
+    def _on_hardware_mode_changing(self, **_):
+        # Called while config still names the old hardware, so toggling off
+        # sends 0 to the device that actually has the light on.
+        if self._light_on:
+            self._toggle()
 
     # ------------------------------------------------------------------
     # Tag helper

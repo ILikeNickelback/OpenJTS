@@ -1,7 +1,5 @@
 # Bill of Materials
 
-**Total: 2540**
-
 ---
 
 ## Electronics

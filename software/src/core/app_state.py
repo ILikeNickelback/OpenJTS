@@ -1,6 +1,3 @@
-# TODO: Consider using prorperty decorators for getters and setters in AppState class to improve encapsulation and maintainability.
-
-
 class AppState:
     """Shared application state container for the JTS data acquisition system.
 
