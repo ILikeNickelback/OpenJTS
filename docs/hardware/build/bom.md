@@ -10,6 +10,9 @@
 | 15v linear power supply | 1 | 89 | [Link](https://fr.rs-online.com/web/p/alimentations-lineaires/1063850?gb=a) |
 | 24v switching power supply | 1 | 50 | [Link](https://fr.rs-online.com/web/p/alimentations-a-decoupage/6641474) |
 | 48v switching power supply | 1 | 44 | [Link](https://fr.rs-online.com/web/p/alimentations-a-decoupage/6447051) |
+| ±15v dual linear power supply (photodiode and preamp) | 1 | | |
+| Case for the photodiode/preamp power supply | 1 | | |
+| Power line filter for the photodiode/preamp power supply | 1 | | |
 | MCC USB-1808X | 1 | 1040 | [Link](https://digilent.com/shop/mcc-usb-1808x-high-speed-high-precision-simultaneous-usb-daq-device/) |
 | esp32 dev board | 1 | 15 | [Link](https://fr.rs-online.com/web/p/outils-de-developpement-pour-microcontroleurs/2863991) |
 | coax cables BNC | 4 | 24 | [Link](https://fr.rs-online.com/web/p/cables-coaxiaux/2843792) |
@@ -17,7 +20,8 @@
 | Sub-d9 male | 10 | 8 | [Link](https://fr.rs-online.com/web/p/connecteurs-sub-d/7659441) |
 | Sub-d9 femelle | 7 | 8 | [Link](https://fr.rs-online.com/web/p/connecteurs-sub-d/5443749) |
 | coax connectors femelle | 6 | 6 | [Link](https://fr.rs-online.com/web/p/connecteurs-coaxiaux/5464910) |
-| AD797 | 3 | 20 | [Link](https://www.digikey.fr/fr/products/detail/analog-devices-inc/AD797ANZ/751113) |
+| AD797 | 2 | 20 | [Link](https://www.digikey.fr/fr/products/detail/analog-devices-inc/AD797ANZ/751113) |
+| OPA277 | 1 | | |
 | MOSFET IRF540N | 1 | 1 | [Link](https://fr.rs-online.com/web/p/transistors-mosfet/9148154) |
 | MOSFET IRLZ44N | 2 | 1 | [Link](https://fr.rs-online.com/web/p/transistors-mosfet/5410086) |
 | Resistors | | | |

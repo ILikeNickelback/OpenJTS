@@ -11,8 +11,8 @@ A useful baseline reference on stable TIA design principles is available via [Di
 Designing the TIA requires balancing **gain, bandwidth, and linearity**. A primary challenge is managing the wide dynamic range of optical signals: varying optical filters or samples significantly changes light transmission. The TIA gain must resolve small signals without saturating under peak light levels (though light intensity from the excitation LED can be modulated).
 
 ### Photodiode Characteristics
-Based on the photodiode specifications, the sensor is a Hamamatsu Si PIN photodiode reverse-biased at **48 V**, yielding:
-- **Terminal Capacitance ($C_d$):** $\approx 47\text{ pF}$
+Based on the photodiode specifications, the sensor is a Hamamatsu Si PIN photodiode reverse-biased at **15 V**, yielding:
+- **Terminal Capacitance ($C_d$):** $\approx 250\text{ pF}$
 - **Dark Current:** Negligible (a few nA)
 
 ### Bandwidth Target
@@ -59,12 +59,12 @@ A single transimpedance stage converts photocurrent directly into a $\pm 10\text
 ```
 
 #### Key Requirements:
-- **Gain-Bandwidth Product (GBW):** Minimum **$5.3\text{ MHz}$** to hit 300 kHz bandwidth with $R_f = 200\text{ k}\Omega$ and $C_d = 47\text{ pF}$.
+- **Gain-Bandwidth Product (GBW):** Minimum **$28\text{ MHz}$** to hit 300 kHz bandwidth with $R_f = 200\text{ k}\Omega$ and $C_d = 250\text{ pF}$.
 - **Input Bias Current ($I_b$):** Must be ultra-low (FET/CMOS input, $\le 10\text{ pA}$) to prevent significant DC offset errors across $200\text{ k}\Omega$.
 - **Power Supply Rails:** Must support $\pm 15\text{ V}$ or $\pm 12\text{ V}$ to deliver full $\pm 10\text{ V}$ output to the ADC.
 
 #### Suitable Op-Amp Candidates:
-- **ADA4622-1:** JFET input, $\text{GBW} = 8\text{ MHz}$, $I_b = 10\text{ pA}$, $\pm 15\text{ V}$ supplies.
+- **ADA4622-1:** JFET input, $\text{GBW} = 8\text{ MHz}$, $I_b = 10\text{ pA}$, $\pm 15\text{ V}$ supplies. With $C_d = 250\text{ pF}$ it only reaches $\approx 160\text{ kHz}$, below the 300 kHz target.
 - **ADA4637-1:** High-speed JFET, $\text{GBW} = 79\text{ MHz}$, $I_b = 1\text{ pA}$, $\pm 15\text{ V}$ supplies.
 
 ---
@@ -90,9 +90,9 @@ A hybrid approach decoupling the ultra-low noise, high-speed current conversion 
 #### Stage 1: Current-to-Voltage (OPA657)
 - **Role:** High-speed TIA operating on low-voltage rails ($\pm 5\text{ V}$).
 - **Performance:** JFET inputs ($I_b \approx 2\text{ pA}$), ultra-high bandwidth ($\text{GBW} = 1.6\text{ GHz}$), ultra-low voltage noise ($4.8\text{ nV}/\sqrt{\text{Hz}}$).
-- **Stability Note:** The OPA657 is a *decompensated* op-amp stable only for high-frequency noise gain $\ge 7$. With $C_d = 47\text{ pF}$ and $C_f \approx 4.3\text{ pF}$, the high-frequency noise gain is:
-  $$\text{Noise Gain}_{\infty} = 1 + \frac{C_d}{C_f} = 1 + \frac{47\text{ pF}}{4.3\text{ pF}} \approx 11.9$$
-  Since $11.9 > 7$, Stage 1 is inherently stable.
+- **Stability Note:** The OPA657 is a *decompensated* op-amp stable only for high-frequency noise gain $\ge 7$. With $C_d = 250\text{ pF}$ and $C_f \approx 4.3\text{ pF}$, the high-frequency noise gain is:
+  $$\text{Noise Gain}_{\infty} = 1 + \frac{C_d}{C_f} = 1 + \frac{250\text{ pF}}{4.3\text{ pF}} \approx 59$$
+  Since $59 > 7$, Stage 1 is inherently stable.
 
 #### Stage 2: Voltage Gain & Level Shifting (AD797)
 - **Role:** Voltage amplifier running on $\pm 15\text{ V}$ rails to scale the Stage 1 output to match the ADC's $\pm 10\text{ V}$ range.
@@ -113,6 +113,12 @@ A hybrid approach decoupling the ultra-low noise, high-speed current conversion 
 | **Bandwidth Headroom** | Moderate (8–79 MHz GBW) | Exceptional (1.6 GHz GBW front-end) |
 | **PCB Footprint** | Small | Moderate |
 
+### Choice
+
+The OpenJTS preamp uses a **single-stage TIA (Option A) built around the AD797**, powered from the separate $\pm 15\text{ V}$ linear supply. One AD797 is used per preamp.
+
+The AD797 was chosen for its very low voltage noise ($0.9\text{ nV}/\sqrt{\text{Hz}}$), which matters because the large photodiode capacitance ($C_d \approx 250\text{ pF}$) amplifies the op-amp's voltage noise at high frequency. It is a bipolar-input op-amp, so it does not meet the $\le 10\text{ pA}$ input bias current requirement above: its bias current ($\approx 250\text{ nA}$) across $R_f = 200\text{ k}\Omega$ produces a DC offset of about $50\text{ mV}$ at the output. This offset is constant and is small compared with the $\pm 10\text{ V}$ ADC range.
+
 ---
 
 ## 4. Downstream Filtering & Protection
@@ -127,4 +133,4 @@ A hybrid approach decoupling the ultra-low noise, high-speed current conversion 
 1. **Summing Node Isolation:** Keep $R_f$, $C_f$, and photodiode trace lengths as short as physically possible, routing directly to the op-amp inverting pin.
 2. **Ground Plane Clearance:** Cut away (void) the internal ground and power plane copper directly underneath the inverting input pin, photodiode anode pad, and feedback traces to eliminate parasitic capacitance loading the input.
 3. **Guard Ringing:** Surround the inverting node with a grounded guard trace driven near the same potential to prevent surface leakage currents across high-resistance feedback paths.
-4. **Supply Separation:** Keep the **48 V** photodiode reverse-bias line isolated and well-filtered from sensitive analog signal traces to prevent power supply ripple from coupling into the summing node.
+4. **Supply Separation:** Keep the **15 V** photodiode reverse-bias line (taken from the separate ±15 V linear supply in its own case) isolated and well-filtered from sensitive analog signal traces to prevent power supply ripple from coupling into the summing node.

@@ -87,8 +87,8 @@ Many different models are possible.
 
 ### Choice
 
-We used the Hamamatsu Si PIN photodiode **[S ….. BQ]**, reverse-biased at 48 V.
+We used the Hamamatsu Si PIN photodiode **[S ….. BQ]**, reverse-biased at 15 V from a dedicated ±15 V linear supply.
 
 ### Reasons
 
-This model has one of the largest photosensitive areas, a good spectral response range, and a low terminal capacitance. In addition, a 48 V reverse bias drops the terminal capacitance to 47 pF, which suits our 20 µs pulses well. The resulting dark current of a few nA is negligible.
+This model has one of the largest photosensitive areas, a good spectral response range, and a low terminal capacitance. In addition, a 15 V reverse bias brings the terminal capacitance down to about 250 pF, which is still compatible with our 20 µs pulses (see [Transimpedance Amplifier Design](preamp-design.md)). The resulting dark current of a few nA is negligible.

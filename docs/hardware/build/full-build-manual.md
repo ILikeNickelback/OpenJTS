@@ -6,8 +6,8 @@ Before you start:
 
 - Read through the [Technical notes](../technical-notes/index.md) for the module you are working on. They explain *why* each part is built the way it is, which makes it much easier to spot a mistake during assembly.
 - Gather the tools listed at the bottom of the [BOM](bom.md): soldering iron, screwdrivers and spanners, pliers, and a small drill.
-- Work on the electronics (preamp PCBs, LED controller, front panel PCB) on an ESD-safe surface. The AD797 and JFET op-amps used in the preamps are sensitive to static discharge.
-- The instrument is connected to mains power and uses a 48 V rail to reverse-bias the photodiodes and drive the detection LEDs. Unplug the instrument from the mains before touching exposed connections.
+- Work on the electronics (preamp PCBs, LED controller, front panel PCB) on an ESD-safe surface. The AD797 op-amps used in the preamps and the OPA277 used in the LED controller are sensitive to static discharge.
+- The instrument and the separate photodiode/preamp power supply are both connected to mains power. The main case uses a 48 V rail to drive the detection LEDs. Unplug both from the mains before touching exposed connections.
 
 ---
 
@@ -23,13 +23,13 @@ The structure is CNC-machined. It carries the two preamp cases and the LED housi
 
 ## Installing the power supplies and PCB supports
 
-Three supplies are used:
+Three supplies are used in the main case:
 
 | Supply | Used for |
 |---|---|
-| 15 V linear | ±15 V analog rails for the preamp op-amps and the actinic VCCS (see [VCCS Design](../technical-notes/VCCS-design.md)) |
+| 15 V linear | Analog rail for the actinic VCCS (see [VCCS Design](../technical-notes/VCCS-design.md)) |
 | 15 V switching | Power for the actinic LED |
-| 48 V switching | Photodiode reverse bias and detection LED driver (see [LED control §1.2](../technical-notes/LED-control.md#12-intensity)) |
+| 48 V switching | Detection LED driver (see [LED control §1.2](../technical-notes/LED-control.md#12-intensity)) |
 
 1. Drill the holes for the supplies and for the PCB standoffs, making sure the PCBs will line up with the front panel.
 2. Mount the power line filter on the back panel, with the L, N, and Earth wires already soldered.
@@ -38,6 +38,8 @@ Three supplies are used:
 5. Glue the 15 V switching supply to the back panel.
 
 Note: you are free to arrange the power supplies differently.
+
+The photodiodes and preamps are **not** powered from the main case. They have their own supply, described in [Building the photodiode/preamp power supply](#building-the-photodiodepreamp-power-supply).
 
  ![My image](../../assets/img/boitier.jpg)
  ![My image](../../assets/img/alim_boitier.jpg)
@@ -161,6 +163,17 @@ The instrument uses two independent light paths: the **detection** LEDs (short, 
 
 ---
 
+## Building the photodiode/preamp power supply
+
+The photodiodes and preamps are powered by a dedicated ±15 V dual linear supply, housed in its own case with its own power line filter. Keeping it separate from the main case isolates the sensitive detection electronics from the switching supplies and the LED drivers.
+
+1. Mount the power line filter on the case, with the L, N, and Earth wires already soldered.
+2. Connect the L, N, and Earth wires to the input of the ±15 V linear supply.
+3. Fix the ±15 V linear supply inside the case.
+4. Fit the output connector for the photodiode/preamp power cables (+15 V, 0 V, −15 V).
+
+---
+
 ## Building the photodiode cases
 
 Each detection channel (measurement and reference) has its own photodiode case, so this section is carried out **twice**. The case houses the transimpedance amplifier (TIA) that turns the photodiode's photocurrent into a voltage. See [Transimpedance Amplifier Design](../technical-notes/preamp-design.md) for the rationale behind the component choices.
@@ -192,7 +205,7 @@ Each detection channel (measurement and reference) has its own photodiode case, 
 | ESP32 `laserChannel_open` / `laserChannel_start` (GPIO18/19) | External laser controller (optional) | Only available on the ESP32 path |
 
 1. Check the rail voltages at each board's power input before connecting any signal cable.
-2. Connect all the LEDs, the BNC cables, and the preamp/photodiode power cables, labelling both ends of each cable.
+2. Connect all the LEDs, the BNC cables, and the preamp/photodiode power cables from the separate ±15 V supply case, labelling both ends of each cable.
 3. Power on the instrument and confirm, with the host software, that both detection channels read a stable baseline and that the LEDs respond to test commands.
 4. Calibrate the actinic intensity.
 5. Calibrate the trigger timing.

@@ -83,7 +83,9 @@ The transistor being used is an N-type power MOSFET. It needs to be able to with
 
 ### Op Amp
 
-We are using the **AD797** for this circuit because of its low voltage noise. We had many in stock at the time of making the circuit. It can be substituted for another op amp.
+We are using the **OPA277** for this circuit.
+
+We first used the **AD797** because of its low voltage noise, and because we had many in stock. It did not work: it is too fast for this circuit, and the control loop around the MOSFET was not stable. The OPA277 is a slower precision op-amp (about 1 MHz gain-bandwidth), which keeps the loop stable while still following the actinic waveform.
 
 ### Sense Resistor
 
