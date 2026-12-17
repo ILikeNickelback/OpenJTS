@@ -10,7 +10,7 @@ Startup sequence
    also locked to prevent the display from sleeping during long acquisitions.
 4. ``Main_win`` builds the primary window and menu bar.
 5. Hardware instances (ADC, ESP32) and shared application objects
-   (``AppState``, ``EventBus``) are constructed and wired together.
+   (``AppState``, ``EventBus``) are constructed and wired together. 
 6. ``create_windows`` populates the tab bar and registers the experiment-
    creation callback; ``main_window.setup`` hands it the workspace
    save/restore hooks.

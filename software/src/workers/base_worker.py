@@ -284,15 +284,16 @@ class AcquisitionBaseWorker(threading.Thread):
             # Sequence mode: trigger 0 = pre-flash, trigger 1 = during-flash
             pre, flash = v[0], v[1]
             delta_meas = np.mean(flash[:4]) - np.mean(pre[:4])
+            print(pre[:4], pre[4:])
             print(flash[:4], flash[4:])
             delta_ref = np.mean(flash[4:]) - np.mean(pre[4:])
             # print(delta_meas)
             self._buffer_brut_data(v, self.current_point)
             if self.experiment_type == "Spectro":
-                result = np.round((-delta_meas) / delta_ref, 7) * 1e6
+                result = np.round((delta_meas), 7) * 1e6
                 return result
             else:
-                return np.round(delta_meas/delta_ref, 7) * 1e6
+                return np.round(delta_meas, 7) * 1e6
 
         else:
             # Frequency mode: triggers 0..n-1 = pre-flash, trigger n = during-flash

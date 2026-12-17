@@ -448,7 +448,7 @@ class ADCBase:
             self.rate,
             self._total_waveform_samples * 3,
             self._memhandle,
-            options=(ScanOptions.BACKGROUND | ScanOptions.CONTINUOUS),
+            options=(ScanOptions.BACKGROUND),
         )
 
     def stop_acquisition(self) -> None:
